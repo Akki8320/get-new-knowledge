@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hero's Academy - Learn to Fight</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <div class="header-left">
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <span class="label" id="label-hero">Hero</span>
+                        <span class="value" id="hero-name">Novice</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label" id="label-lvl">Lvl</span>
+                        <span class="value" id="hero-level">1</span>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar-label" id="label-xp">XP</div>
+                        <div class="progress-bar">
+                            <div class="fill xp-fill" id="xp-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button id="lang-toggle" class="lang-toggle">EN / JP</button>
+        </header>
+
+        <!-- VIEW: Quest Board (Hub) -->
+        <main id="view-hub" class="game-view">
+            <div class="hub-header">
+                <h2 id="text-today-quests">Today's Quests</h2>
+                <p id="text-choose-topic">Choose a topic to master.</p>
+            </div>
+            <div class="quest-grid" id="quest-grid">
+                <!-- Quest Cards injected here -->
+            </div>
+        </main>
+
+        <!-- VIEW: Study Phase -->
+        <main id="view-study" class="game-view hidden">
+            <div class="scroll-container">
+                <div class="scroll-header">
+                    <span class="scroll-icon" id="study-icon">☀️</span>
+                    <h2 id="study-category">Astronomy</h2>
+                </div>
+                <h3 id="study-title">The Solar King</h3>
+                <div class="scroll-content">
+                    <p id="study-fact">The Sun is massive! It accounts for 99.86% of the total mass of the entire Solar
+                        System.</p>
+                </div>
+                <button id="start-battle-btn" class="primary-btn pulse">I am Ready to Fight!</button>
+            </div>
+        </main>
+
+        <!-- VIEW: Battle Arena -->
+        <main id="view-battle" class="game-view hidden">
+            <div class="monster-zone">
+                <div class="monster-health">
+                    <div class="bar-container red">
+                        <div class="fill hp-fill" id="monster-hp-bar" style="width: 100%"></div>
+                    </div>
+                    <span class="hp-text" id="monster-hp-text">100/100</span>
+                </div>
+                <div class="monster-display">
+                    <div class="monster-sprite" id="monster-sprite">
+                        🐉
+                    </div>
+                    <h2 class="monster-name" id="monster-name">Knowledge Dragon</h2>
+                </div>
+                <div class="damage-overlay" id="damage-overlay"></div>
+            </div>
+
+            <div class="interaction-zone">
+                <div class="dialogue-box" id="dialogue-box">
+                    <p class="question-text" id="question-text">The dragon challenges you! Answer correctly to strike!
+                    </p>
+                </div>
+
+                <div class="options-grid" id="options-grid">
+                    <!-- Options injected via JS -->
+                </div>
+            </div>
+        </main>
+
+        <footer class="game-footer">
+            <button id="scribe-btn" class="secondary-btn">📜 Scribe a Scroll</button>
+        </footer>
+    </div>
+
+    <!-- Scribe Modal -->
+    <div id="scribe-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="text-scribe-title">Scribe a New Scroll</h3>
+            <p id="text-scribe-desc">Contribute your knowledge to the academy.</p>
+            <form id="scribe-form">
+                <input type="text" id="input-q" placeholder="The Question / Challenge" required>
+                <input type="text" id="input-a" placeholder="Correct Answer" required>
+                <input type="text" id="input-w1" placeholder="Wrong Answer 1" required>
+                <input type="text" id="input-w2" placeholder="Wrong Answer 2" required>
+                <button type="submit" id="btn-scribe-submit" class="primary-btn">Enchant Scroll</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
